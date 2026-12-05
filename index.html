@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nexquro Games</title>
+<meta name="t-tr" content="Nexquro Games">
+<meta name="t-en" content="Nexquro Games">
+<script>
+(function(){var l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('nxq_lang')}catch(e){}
+document.documentElement.setAttribute('data-lang',l==='en'?'en':'tr');document.documentElement.lang=l==='en'?'en':'tr';})();
+function setLang(l){document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;try{localStorage.setItem('nxq_lang',l)}catch(e){}
+document.querySelectorAll('.langbar button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+var t=document.querySelector('meta[name=t-'+l+']');if(t)document.title=t.content;}
+document.addEventListener('DOMContentLoaded',function(){setLang(document.documentElement.getAttribute('data-lang'))});
+</script>
+
 <meta name="description" content="Nexquro Games: Ninemin Tezgahı, Gölge Kule ve Yerçekimi Hırsızı. Türkiye'den bağımsız mobil oyunlar.">
 <link rel="icon" href="favicon.png">
 <meta property="og:title" content="Nexquro Games">
@@ -80,71 +91,96 @@
   .about{margin:32px 0 8px;padding:28px 24px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
   .about h3{font-size:22px;margin-bottom:12px}
   .about p{color:var(--muted);margin-bottom:12px}
-  .about .en{font-style:italic;font-size:15px}
   .pillars{display:grid;gap:12px;grid-template-columns:1fr;margin:16px 0 18px}
   @media(min-width:700px){.pillars{grid-template-columns:repeat(3,1fr)}}
   .pillar{padding:16px;border-radius:14px;background:rgba(255,255,255,.02);border:1px solid var(--line)}
   .pillar b{display:block;margin-bottom:4px;color:var(--text)}
   .pillar span{color:var(--muted);font-size:14px}
+  html[data-lang="tr"] .en{display:none!important}
+  html[data-lang="en"] .tr{display:none!important}
+  .langbar{position:fixed;top:14px;left:14px;z-index:50;display:flex;gap:4px;padding:4px;border-radius:999px;
+    background:rgba(12,22,38,.85);border:1px solid var(--line);backdrop-filter:blur(8px)}
+  .langbar button{font:inherit;font-weight:800;font-size:13px;letter-spacing:.06em;color:var(--muted);background:none;border:0;
+    padding:7px 13px;border-radius:999px;cursor:pointer}
+  .langbar button[aria-pressed="true"]{background:linear-gradient(90deg,var(--cyan),var(--blue));color:#04121f}
+  .game .cover{display:block}
+  .game h2 a{text-decoration:none}
+  .game h2 a:hover{color:var(--cyan)}
 </style>
 </head>
 <body>
+  <nav class="langbar" aria-label="Dil / Language">
+    <button type="button" data-l="tr" onclick="setLang('tr')" aria-pressed="true">TR</button>
+    <button type="button" data-l="en" onclick="setLang('en')" aria-pressed="false">EN</button>
+  </nav>
   <div class="wrap">
     <header>
       <img class="logo" src="logo.jpg" alt="Nexquro Games logosu" width="112" height="112">
       <h1><span>NEXQURO</span> GAMES</h1>
-      <p class="tag">Türkiye'den bağımsız mobil oyunlar · Indie mobile games from Türkiye</p>
+      <p class="tag"><span class="tr">Türkiye'den bağımsız mobil oyunlar</span><span class="en">Indie mobile games from Türkiye</span></p>
     </header>
 
     <main>
       <section class="games">
         <article class="game">
-          <img src="ninemin-banner.jpg" alt="Ninemin Tezgahı" width="1024" height="500">
+          <a class="cover" href="ninemin-tezgahi.html"><img src="ninemin-banner.jpg" alt="Ninemin Tezgahı" width="1024" height="500"></a>
           <div class="body">
-            <div class="row"><h2>Ninemin Tezgahı</h2><span class="badge live">Google Play'de</span></div>
-            <p>Babaannesinin köyüne dönen Defne'nin hikayesi. İpleri doğru sırayla çek, kilim motiflerini doku, kırk yıllık sırrı çöz.</p>
-            <p><em>Grandma's Loom: a voiced kilim puzzle mystery.</em></p>
+            <div class="row"><h2><a href="ninemin-tezgahi.html"><span class="tr">Ninemin Tezgahı</span><span class="en">Grandma's Loom</span></a></h2><span class="badge live"><span class="tr">Google Play'de</span><span class="en">On Google Play</span></span></div>
+            <p class="tr">Babaannesinin köyüne dönen Defne'nin hikayesi. İpleri doğru sırayla çek, kilim motiflerini doku, kırk yıllık sırrı çöz.</p>
+            <p class="en">Defne returns to her grandmother's village. Pull the threads in the right order, weave kilim motifs and solve a forty-year-old secret.</p>
             <div class="actions">
               <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.nexqurogames.ninemintezgahi" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 2.8v18.4c0 .4.4.6.7.4l15.8-9.2c.3-.2.3-.6 0-.8L4.7 2.4c-.3-.2-.7 0-.7.4z"/></svg>
-                Google Play'den indir
+                <span class="tr">Google Play'den indir</span><span class="en">Get it on Google Play</span>
+              </a>
+              <a class="btn ghost" href="ninemin-tezgahi.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                <span class="tr">Oyunu tanı</span><span class="en">About the game</span>
               </a>
             </div>
           </div>
         </article>
 
         <article class="game">
-          <img src="golge-kule-banner.jpg" alt="Gölge Kule" width="1024" height="500">
+          <a class="cover" href="golge-kule.html"><img src="golge-kule-banner.jpg" alt="Gölge Kule" width="1024" height="500"></a>
           <div class="body">
-            <div class="row"><h2>Gölge Kule</h2><span class="badge beta">Beta</span></div>
-            <p>Büyülü bir kulede piksel sanat roguelike. Sınıfını seç, katları tırman, gölgelerin efendisiyle yüzleş.</p>
-            <p><em>Shadow Spire: a pixel-art roguelike. Join the beta!</em></p>
+            <div class="row"><h2><a href="golge-kule.html"><span class="tr">Gölge Kule</span><span class="en">Shadow Spire</span></a></h2><span class="badge beta">Beta</span></div>
+            <p class="tr">Büyülü bir kulede piksel sanat roguelike. Sınıfını seç, katları tırman, gölgelerin efendisiyle yüzleş.</p>
+            <p class="en">A pixel-art roguelike in a magic tower. Pick your class, climb the floors and face the lord of shadows.</p>
             <div class="actions">
               <a class="btn primary" href="https://play.google.com/apps/testing/com.nexqurogames.golgekule" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-                Betaya katıl
+                <span class="tr">Betaya katıl</span><span class="en">Join the beta</span>
               </a>
               <a class="btn ghost" href="https://groups.google.com/g/nexqurogames" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 11a3 3 0 100-6 3 3 0 000 6zm-8 0a3 3 0 100-6 3 3 0 000 6zm0 2c-2.7 0-8 1.3-8 4v3h16v-3c0-2.7-5.3-4-8-4zm8 0c-.3 0-.7 0-1.1.1 1.3.9 2.1 2.2 2.1 3.9v3h7v-3c0-2.7-5.3-4-8-4z"/></svg>
-                Google grubuna katıl
+                <span class="tr">Google grubuna katıl</span><span class="en">Join the Google group</span>
+              </a>
+              <a class="btn ghost" href="golge-kule.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                <span class="tr">Oyunu tanı</span><span class="en">About the game</span>
               </a>
             </div>
           </div>
         </article>
         <article class="game">
-          <img src="yercekimi-banner.jpg" alt="Yerçekimi Hırsızı" width="1024" height="500">
+          <a class="cover" href="yercekimi-hirsizi.html"><img src="yercekimi-banner.jpg" alt="Yerçekimi Hırsızı" width="1024" height="500"></a>
           <div class="body">
-            <div class="row"><h2>Yerçekimi Hırsızı</h2><span class="badge beta">Beta</span></div>
-            <p>Yerçekimi yön değiştiren sevimli blok bulmaca. Parçaları yerleştir, renkleri eşleştir, yerçekimi dönmeden zincirini planla.</p>
-            <p><em>Gravity Thief: a cute block puzzle where gravity flips every few moves. Join the beta!</em></p>
+            <div class="row"><h2><a href="yercekimi-hirsizi.html"><span class="tr">Yerçekimi Hırsızı</span><span class="en">Gravity Thief</span></a></h2><span class="badge beta">Beta</span></div>
+            <p class="tr">Yerçekimi yön değiştiren sevimli blok bulmaca. Parçaları yerleştir, renkleri eşleştir, yerçekimi dönmeden zincirini planla.</p>
+            <p class="en">A cute block puzzle where gravity flips every few moves. Place pieces, match colors and plan your chain before the board turns.</p>
             <div class="actions">
               <a class="btn primary" href="https://play.google.com/apps/testing/com.nexqurogames.yercekimihirsizi" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
-                Betaya katıl
+                <span class="tr">Betaya katıl</span><span class="en">Join the beta</span>
               </a>
               <a class="btn ghost" href="https://groups.google.com/g/nexqurogames" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 11a3 3 0 100-6 3 3 0 000 6zm-8 0a3 3 0 100-6 3 3 0 000 6zm0 2c-2.7 0-8 1.3-8 4v3h16v-3c0-2.7-5.3-4-8-4zm8 0c-.3 0-.7 0-1.1.1 1.3.9 2.1 2.2 2.1 3.9v3h7v-3c0-2.7-5.3-4-8-4z"/></svg>
-                Google grubuna katıl
+                <span class="tr">Google grubuna katıl</span><span class="en">Join the Google group</span>
+              </a>
+              <a class="btn ghost" href="yercekimi-hirsizi.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                <span class="tr">Oyunu tanı</span><span class="en">About the game</span>
               </a>
             </div>
           </div>
@@ -152,17 +188,21 @@
       </section>
 
       <section class="community">
-        <h3>Testçi topluluğumuza katıl</h3>
-        <p>Yeni oyunları herkesten önce dene, fikrini doğrudan bize söyle. Betaya katılmak için önce Google grubumuza üye ol.</p>
-        <a class="btn primary" href="https://groups.google.com/g/nexqurogames" target="_blank" rel="noopener">Nexquro Games Google Grubu</a>
+        <h3 class="tr">Testçi topluluğumuza katıl</h3><h3 class="en">Join our tester community</h3>
+        <p class="tr">Yeni oyunları herkesten önce dene, fikrini doğrudan bize söyle. Betaya katılmak için önce Google grubumuza üye ol.</p>
+        <p class="en">Try new games before anyone else and tell us what you think. To join a beta, first join our Google group.</p>
+        <a class="btn primary" href="https://groups.google.com/g/nexqurogames" target="_blank" rel="noopener"><span class="tr">Nexquro Games Google Grubu</span><span class="en">Nexquro Games Google Group</span></a>
       </section>
       <section class="about" id="hakkimizda">
-        <h3>Hakkımızda</h3>
-        <p>Nexquro Games, Türkiye'de kurulmuş bağımsız bir mobil oyun stüdyosu. Telefonda birkaç dakikada açılıp kapanabilen ama aklında kalan, emekle yapılmış oyunlar geliştiriyoruz.</p>
+        <h3><span class="tr">Hakkımızda</span><span class="en">About us</span></h3>
+        <p class="tr">Nexquro Games, Türkiye'de kurulmuş bağımsız bir mobil oyun stüdyosu. Telefonda birkaç dakikada açılıp kapanabilen ama aklında kalan, emekle yapılmış oyunlar geliştiriyoruz.</p>
         <div class="pillars">
-          <div class="pillar"><b>Kökümüzden ilham</b><span>Kilim motifleri, köy hikayeleri, bildiğimiz sesler. Anadolu'nun dokusunu oyuna taşıyoruz.</span></div>
-          <div class="pillar"><b>Hikaye ve emek</b><span>Seslendirmeli hikayeler, elle düşünülmüş bulmacalar, özenli piksel sanat ve sevimli bulmacalar.</span></div>
-          <div class="pillar"><b>Oyuncuyla birlikte</b><span>Oyunlarımızı testçi topluluğumuzla birlikte büyütüyor, her geri bildirimi okuyoruz.</span></div>
+          <div class="pillar tr"><b>Kökümüzden ilham</b><span>Kilim motifleri, köy hikayeleri, bildiğimiz sesler. Anadolu'nun dokusunu oyuna taşıyoruz.</span></div>
+          <div class="pillar tr"><b>Hikaye ve emek</b><span>Seslendirmeli hikayeler, elle düşünülmüş bulmacalar, özenli piksel sanat ve sevimli bulmacalar.</span></div>
+          <div class="pillar tr"><b>Oyuncuyla birlikte</b><span>Oyunlarımızı testçi topluluğumuzla birlikte büyütüyor, her geri bildirimi okuyoruz.</span></div>
+          <div class="pillar en"><b>Rooted in our culture</b><span>Kilim motifs, village stories, familiar sounds. We bring the texture of Anatolia into our games.</span></div>
+          <div class="pillar en"><b>Story and care</b><span>Voiced stories, hand-crafted puzzles, careful pixel art and cute block puzzles.</span></div>
+          <div class="pillar en"><b>Made with players</b><span>We grow our games together with our tester community and read every piece of feedback.</span></div>
         </div>
         <p class="en">Nexquro Games is an independent mobile game studio from Türkiye. We make handcrafted games rooted in Anatolian culture, with story, care and our players at the heart of everything.</p>
       </section>

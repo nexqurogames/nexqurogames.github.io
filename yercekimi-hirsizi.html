@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yerçekimi Hırsızı · Nexquro Games</title>
+<meta name="t-tr" content="Yerçekimi Hırsızı · Nexquro Games">
+<meta name="t-en" content="Gravity Thief · Nexquro Games">
+<meta name="description" content="Yerçekimi Hırsızı: yerçekimi yön değiştiren sevimli blok bulmaca. Gravity Thief: a cute block puzzle where gravity flips.">
+<link rel="icon" href="favicon.png">
+<meta property="og:title" content="Yerçekimi Hırsızı · Nexquro Games">
+<meta property="og:description" content="Yerçekimi Hırsızı: yerçekimi yön değiştiren sevimli blok bulmaca. Gravity Thief: a cute block puzzle where gravity flips.">
+<meta property="og:image" content="https://nexqurogames.github.io/yercekimi-banner.jpg">
+<script>
+(function(){var l;try{l=new URLSearchParams(location.search).get('lang')||localStorage.getItem('nxq_lang')}catch(e){}
+document.documentElement.setAttribute('data-lang',l==='en'?'en':'tr');document.documentElement.lang=l==='en'?'en':'tr';})();
+function setLang(l){document.documentElement.setAttribute('data-lang',l);document.documentElement.lang=l;try{localStorage.setItem('nxq_lang',l)}catch(e){}
+document.querySelectorAll('.langbar button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.l===l)});
+var t=document.querySelector('meta[name=t-'+l+']');if(t)document.title=t.content;}
+document.addEventListener('DOMContentLoaded',function(){setLang(document.documentElement.getAttribute('data-lang'))});
+</script>
+<style>
+  :root{--bg:#070d18;--bg2:#0c1626;--card:#0f1b2e;--line:#1d3350;--text:#e8f1fb;--muted:#93a8c3;--cyan:#3fd6f5;--blue:#3b6ef5}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(1200px 600px at 50% -10%,#12345a 0%,rgba(18,52,90,0) 60%),var(--bg);color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.6;min-height:100vh}
+  a{color:inherit}
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px}
+  .top{display:flex;justify-content:flex-end;padding:18px 0 0}
+  .home{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--muted);font-weight:700;font-size:14px;
+    padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(12,22,38,.6)}
+  .home:hover{color:var(--text);border-color:var(--cyan)}
+  .home img{width:22px;height:22px;border-radius:6px}
+  .hero{margin:26px 0 0;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+  .hero img{width:100%;height:auto;aspect-ratio:1024/500;object-fit:cover;display:block}
+  .head{padding:26px 2px 6px}
+  .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  h1{font-size:clamp(28px,6vw,42px);line-height:1.15}
+  .sub{color:var(--cyan);font-weight:700;margin-top:6px}
+  .badge{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+  .live{background:rgba(52,211,153,.14);color:#5ee7b0;border:1px solid rgba(52,211,153,.35)}
+  .beta{background:rgba(168,85,247,.14);color:#cfa5ff;border:1px solid rgba(168,85,247,.4)}
+  .lead{color:var(--muted);font-size:18px;margin-top:14px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 6px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:12px;font-size:15px}
+  .primary{background:linear-gradient(90deg,var(--cyan),var(--blue));color:#04121f}
+  .primary:hover{filter:brightness(1.08)}
+  .ghost{border:1px solid var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+  .ghost:hover{border-color:var(--cyan)}
+  .btn svg{width:18px;height:18px;flex:none}
+  h2{font-size:24px;margin:38px 0 14px}
+  .steps{display:grid;gap:12px;counter-reset:s}
+  .step{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+  .step::before{counter-increment:s;content:counter(s);flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;
+    font-weight:800;color:#04121f;background:linear-gradient(135deg,var(--cyan),var(--blue))}
+  .step p{color:var(--muted)}
+  .step b{color:var(--text)}
+  .feats{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:700px){.feats{grid-template-columns:1fr 1fr}}
+  .feat{padding:18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+  .feat .ic{font-size:24px;line-height:1;margin-bottom:8px}
+  .feat b{display:block;margin-bottom:4px}
+  .feat span{color:var(--muted);font-size:15px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:14px}
+  .note{margin-top:28px;padding:18px 20px;border-radius:16px;background:linear-gradient(180deg,var(--bg2),var(--card));border:1px solid var(--line);color:var(--muted)}
+  .others{display:grid;gap:12px;grid-template-columns:1fr 1fr;margin-top:8px}
+  .others a{display:block;border-radius:14px;overflow:hidden;border:1px solid var(--line);text-decoration:none;background:var(--card)}
+  .others a:hover{border-color:var(--cyan)}
+  .others img{width:100%;height:auto;aspect-ratio:1024/500;object-fit:cover;display:block}
+  .others span{display:block;padding:10px 12px;font-weight:700}
+  footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;text-align:center;color:var(--muted);font-size:14px}
+  footer a{color:var(--cyan);text-decoration:none}
+  html[data-lang="tr"] .en{display:none!important}
+  html[data-lang="en"] .tr{display:none!important}
+  .langbar{position:fixed;top:14px;left:14px;z-index:50;display:flex;gap:4px;padding:4px;border-radius:999px;
+    background:rgba(12,22,38,.85);border:1px solid var(--line);backdrop-filter:blur(8px)}
+  .langbar button{font:inherit;font-weight:800;font-size:13px;letter-spacing:.06em;color:var(--muted);background:none;border:0;
+    padding:7px 13px;border-radius:999px;cursor:pointer}
+  .langbar button[aria-pressed="true"]{background:linear-gradient(90deg,var(--cyan),var(--blue));color:#04121f}
+</style>
+</head>
+<body>
+  <nav class="langbar" aria-label="Dil / Language">
+    <button type="button" data-l="tr" onclick="setLang('tr')" aria-pressed="true">TR</button>
+    <button type="button" data-l="en" onclick="setLang('en')" aria-pressed="false">EN</button>
+  </nav>
+  <div class="wrap">
+    <div class="top"><a class="home" href="index.html"><img src="logo.jpg" alt=""><span class="tr">Ana sayfa</span><span class="en">Home</span></a></div>
+    <div class="hero"><img src="yercekimi-banner.jpg" alt="Yerçekimi Hırsızı" width="1024" height="500"></div>
+    <div class="head">
+      <div class="row"><h1><span class="tr">Yerçekimi Hırsızı</span><span class="en">Gravity Thief</span></h1><span class="badge beta"><span class="tr">Beta</span><span class="en">Beta</span></span></div>
+      <p class="sub"><span class="tr">Yerçekimi yön değiştiren sevimli blok bulmaca</span><span class="en">A cute block puzzle where gravity flips</span></p>
+      <p class="lead tr">Rakun Mino, uyuyan küçük bir kasabanın fenerlerini yeniden yakmak için gökyüzünden yıldız ödünç alıyor. Ama yıldızlar yerçekimini şaşırtıyor: tahta birkaç hamlede bir dönüyor. Zincirini planla, kasabayı mahalle mahalle aydınlat.</p><p class="lead en">Mino the raccoon borrows stars from the sky to relight the lanterns of a sleepy little town. But stars make gravity go wobbly, and the board turns every few moves. Plan your chains and light up the town one neighborhood at a time.</p>
+      <div class="actions"><a class="btn primary" href="https://play.google.com/apps/testing/com.nexqurogames.yercekimihirsizi" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg><span class="tr">Betaya katıl</span><span class="en">Join the beta</span></a><a class="btn ghost" href="https://groups.google.com/g/nexqurogames" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16 11a3 3 0 100-6 3 3 0 000 6zm-8 0a3 3 0 100-6 3 3 0 000 6zm0 2c-2.7 0-8 1.3-8 4v3h16v-3c0-2.7-5.3-4-8-4zm8 0c-.3 0-.7 0-1.1.1 1.3.9 2.1 2.2 2.1 3.9v3h7v-3c0-2.7-5.3-4-8-4z"/></svg><span class="tr">Google grubuna katıl</span><span class="en">Join the Google group</span></a></div>
+    </div>
+
+    <h2><span class="tr">Oyunda ne yapıyorsun?</span><span class="en">What do you do in the game?</span></h2>
+    <div class="steps">
+      <div class="step"><div><p class="tr"><b>Parçaları sürükle.</b> Renkli parçaları 8x8'lik tahtaya yerleştir.</p><p class="en"><b>Drag the pieces.</b> Place colorful pieces on the 8x8 board.</p></div></div>
+      <div class="step"><div><p class="tr"><b>Renkleri eşleştir.</b> Aynı renkten 3 ya da daha fazla taş yan yana gelince patlar.</p><p class="en"><b>Match the colors.</b> Line up 3 or more gems of the same color to pop them.</p></div></div>
+      <div class="step"><div><p class="tr"><b>Yerçekimini izle.</b> Birkaç hamlede bir yerçekimi yön değiştirir ve taşları kaydırır. Sıradaki yön ekranın üstünde okla görünür.</p><p class="en"><b>Watch the gravity.</b> Every few moves gravity changes direction and slides the gems. An arrow at the top shows the next direction.</p></div></div>
+      <div class="step"><div><p class="tr"><b>Zincir kur.</b> Kayan taşlar yeni eşleşmeler yapar. Zincirler hamle harcamaz.</p><p class="en"><b>Build chains.</b> Sliding gems make new matches, and chains cost no moves.</p></div></div>
+      <div class="step"><div><p class="tr"><b>Hedefi tamamla.</b> Hamlen bitmeden bölümün hedefini bitir, 1 ile 3 arası fener kazan.</p><p class="en"><b>Finish the goal.</b> Complete the level's goal before you run out of moves and earn 1 to 3 lanterns.</p></div></div>
+    </div>
+
+    <h2><span class="tr">Öne çıkanlar</span><span class="en">Highlights</span></h2>
+    <div class="feats">
+      <div class="feat"><div class="ic">🔄</div><b class="tr">Dönen tahta</b><b class="en">A turning board</b><span class="tr">Yerçekimi aşağı, sağa, yukarı ve sola döner. Her dönüş yeni bir zincir fırsatı.</span><span class="en">Gravity turns down, right, up and left. Every flip is a new chance for a chain.</span></div>
+      <div class="feat"><div class="ic">🎯</div><b class="tr">Farklı hedefler</b><b class="en">Different goals</b><span class="tr">Puan topla, renk topla, buz kır, jöle temizle, taşları kır, fenerleri çıkışa indir.</span><span class="en">Score points, collect colors, break ice, clear jelly, smash stones and guide lanterns to the exit.</span></div>
+      <div class="feat"><div class="ic">🗺️</div><b class="tr">Bölüm haritası</b><b class="en">Level map</b><span class="tr">Fener Meydanı ve Fırın Sokağı'nda 30 bölüm. İlerlemen hiç sıfırlanmaz.</span><span class="en">30 levels in Lantern Square and Bakery Lane. Your progress never resets.</span></div>
+      <div class="feat"><div class="ic">🦝</div><b class="tr">Mino ve arkadaşları</b><b class="en">Mino and friends</b><span class="tr">Yolda baykuş Huhu ve kaz Honk ile tanış.</span><span class="en">Meet Huhu the owl and Honk the goose along the way.</span></div>
+      <div class="feat"><div class="ic">🌙</div><b class="tr">Açık ve koyu tema</b><b class="en">Light and dark theme</b><span class="tr">Gözüne hangisi rahat geliyorsa onu seç.</span><span class="en">Pick whichever is easier on your eyes.</span></div>
+      <div class="feat"><div class="ic">⏳</div><b class="tr">Acele yok</b><b class="en">No rush</b><span class="tr">Normal bölümlerde süre sayacı yok. Düşün, planla, patlat.</span><span class="en">Regular levels have no timer. Think, plan, pop.</span></div>
+    </div>
+    <h2><span class="tr">Diller</span><span class="en">Languages</span></h2>
+    <div class="chips"><span class="chip"><span class="tr">Türkçe</span><span class="en">Turkish</span></span><span class="chip"><span class="tr">İngilizce</span><span class="en">English</span></span></div>
+
+    <div class="note"><span class="tr">Yerçekimi Hırsızı şu an kapalı beta aşamasında. Katılmak için önce Google grubumuza üye ol, sonra betaya katıl bağlantısını aç.</span><span class="en">Gravity Thief is in closed beta. To join, first join our Google group, then open the beta link.</span></div>
+
+    <h2><span class="tr">Diğer oyunlarımız</span><span class="en">Our other games</span></h2>
+    <div class="others"><a href="ninemin-tezgahi.html"><img src="ninemin-banner.jpg" alt="Ninemin Tezgahı" loading="lazy" width="1024" height="500"><span class="tr">Ninemin Tezgahı</span><span class="en">Grandma's Loom</span></a><a href="golge-kule.html"><img src="golge-kule-banner.jpg" alt="Gölge Kule" loading="lazy" width="1024" height="500"><span class="tr">Gölge Kule</span><span class="en">Shadow Spire</span></a></div>
+
+    <footer>© 2026 Nexquro Games · <a href="index.html">nexqurogames.github.io</a> · <a href="mailto:nexqurogames@gmail.com">nexqurogames@gmail.com</a></footer>
+  </div>
+</body>
+</html>
